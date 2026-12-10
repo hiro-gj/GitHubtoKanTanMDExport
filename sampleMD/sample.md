@@ -1,3 +1,12 @@
+---
+type: sample markdown
+title: サンプルMarkDown
+description: <Optional one-line summary>
+resource: https://qiita.com/hiro-matsumoto/items/4717e1a236f9537bb9f2
+tags: [chrome-extension, かんたんMarkdown]
+okf_version: "0.3"
+---
+
 # サンプルMarkDown
 
 ## 1. サブフォルダ(./image)の画像を表示
