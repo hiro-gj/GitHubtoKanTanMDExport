@@ -419,8 +419,12 @@ foo[^foo] bar[^bar] baz[^baz] 再度参照[^foo]
 <p class="warn">**注意** 気をつけてください</p>
 <p class="alert">**警告** 細心の注意を払ってください</p>
 
-> かんたんMarkDown上での描画の様子（GitHub上では独自スタイルが適用されないため参考画像）  
-> <img src="./image/kantan_info_warn_alert.png" alt="かんたんMarkDown上でのinfo/warn/alert描画の様子" />
+<details>
+<summary>かんたんMarkDown上での描画の様子（GitHub上では独自スタイルが適用されないため参考画像）</summary>
+
+<img src="./image/kantan_info_warn_alert.png" alt="かんたんMarkDown上でのinfo/warn/alert描画の様子" />
+
+</details>
 
 
 
@@ -453,8 +457,12 @@ Qiita 互換の `:::note info` / `:::note warn` / `:::note alert`（サブタイ
 **警告（alert）**: 重要な警告や危険事項を記載できます。
 :::
 
-> かんたんMarkDown上での描画の様子（GitHub上ではQiita Note記法が描画されないため参考画像）  
-> <img src="./image/kantan_qiita_note.png" alt="かんたんMarkDown上でのQiita Note記法描画の様子" />
+<details>
+<summary>かんたんMarkDown上での描画の様子（GitHub上ではQiita Note記法が描画されないため参考画像）</summary>
+
+<img src="./image/kantan_qiita_note.png" alt="かんたんMarkDown上でのQiita Note記法描画の様子" />
+
+</details>
 
 
 
@@ -497,9 +505,12 @@ China-->Andrew: How are you?
 Andrew->>China: I am good thanks!
 ```
 
-> かんたんMarkDown上での描画の様子（従来記法とQiita形式で共通）
->
-> <img src="./image/kantan_plantuml_sequence.png" alt="Andrew と China のやり取りと、途中で改行したメモを示すシーケンス図" />
+<details>
+<summary>かんたんMarkDown上での描画の様子（従来記法とQiita形式で共通）</summary>
+
+<img src="./image/kantan_plantuml_sequence.png" alt="Andrew と China のやり取りと、途中で改行したメモを示すシーケンス図" />
+
+</details>
 
 ### 3. クラス図の例（日本語ラベル）
 
@@ -521,9 +532,12 @@ MarkdownDocument --> PlantumlRenderer : 描画委譲
 @enduml
 ```
 
-> かんたんMarkDown上での描画の様子（PlantUML クラス図）
->
-> <img src="./image/kantan_plantuml_class.png" alt="MarkdownDocument が PlantumlRenderer に描画を委譲するクラス図" />
+<details>
+<summary>かんたんMarkDown上での描画の様子（PlantUML クラス図）</summary>
+
+<img src="./image/kantan_plantuml_class.png" alt="MarkdownDocument が PlantumlRenderer に描画を委譲するクラス図" />
+
+</details>
 
 PlantUMLの記法は[公式ページ](https://plantuml.com/ja/)をご覧ください。
 
@@ -562,8 +576,12 @@ cond(yes)->io->e
 cond(no)->sub1(right)->op1
 </div>
 
-> かんたんMarkDown上での描画の様子（GitHub上ではflowchart.jsが描画されないため参考画像）  
-> <img src="./image/kantan_flowchart.png" alt="かんたんMarkDown上でのフローチャート描画の様子" />
+<details>
+<summary>かんたんMarkDown上での描画の様子（GitHub上ではflowchart.jsが描画されないため参考画像）</summary>
+
+<img src="./image/kantan_flowchart.png" alt="かんたんMarkDown上でのフローチャート描画の様子" />
+
+</details>
 
 
 flowchart.jsの記法は[公式ページ](https://adrai.github.io/flowchart.js/)をご覧ください。
