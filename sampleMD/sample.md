@@ -39,6 +39,11 @@ https://github.com/user-attachments/assets/5e71546c-940f-440f-b2f6-55e9d5dc55aa
 > [!CAUTION]
 > Negative potential consequences of an action.
 
+> [!NOTE]
+> 本文内での改行確認（1行目）
+> 通常の改行による2行目
+> 明示的な`<br>`タグによる<br>3行目の改行確認
+
 ---
 
 ## 5. かんたんMarkdownの記法 より転記
@@ -127,6 +132,27 @@ print "hoge"
 print "hoge"
 ```
 
+言語名に `diff` を指定することで、差分（追加行・削除行）のハイライト表示も可能です（ライト／ダークモード配色確認用）。
+
+~~~
+```diff
+--- a/sample.js
++++ b/sample.js
+@@ -1,3 +1,3 @@
+ const a = 1;
+-const b = 2;
++const b = 3;
+```
+~~~
+```diff
+--- a/sample.js
++++ b/sample.js
+@@ -1,3 +1,3 @@
+ const a = 1;
+-const b = 2;
++const b = 3;
+```
+
 
 
 ## インラインコード
@@ -194,6 +220,27 @@ print "hoge"
 		1. 番号付きリスト5
 		1. 番号付きリスト6
 	1. 番号付きリスト7
+
+
+
+## チェックボックス（タスクリスト）
+GFM / Qiita 形式で、リスト項目の先頭に `[ ]` または `[x]`（大文字 `[X]` も可）を記述することでチェックボックスを作成できます。
+
+```markdown
+- [ ] 未完了タスク
+- [x] 完了タスク（小文字 x）
+- [X] 完了タスク（大文字 X）
+  - [ ] ネストされた未完了タスク
+  - [x] ネストされた完了タスク
+- 通常の箇条書き項目（混在確認）
+```
+
+- [ ] 未完了タスク
+- [x] 完了タスク（小文字 x）
+- [X] 完了タスク（大文字 X）
+  - [ ] ネストされた未完了タスク
+  - [x] ネストされた完了タスク
+- 通常の箇条書き項目（混在確認）
 
 
 
@@ -351,12 +398,51 @@ Markdownには注釈の記法がありませんが、HTMLを使うことで注�
 <p class="warn">**注意** 気をつけてください</p>
 <p class="alert">**警告** 細心の注意を払ってください</p>
 
+> かんたんMarkDown上での描画の様子（GitHub上では独自スタイルが適用されないため参考画像）  
+> <img src="./image/kantan_info_warn_alert.png" alt="かんたんMarkDown上でのinfo/warn/alert描画の様子" />
 
 
-## シーケンス図（Fullエディションのみ）
-`sequence`クラスを使うと、js-sequence-diagramsを利用してシーケンス図を記述することができます。
 
+## Qiita Note 記法
+Qiita 互換の `:::note info` / `:::note warn` / `:::note alert`（サブタイプ省略時は `info`）記法でアイコン付きの注記枠を表現できます。
+
+```markdown
+:::note info
+**情報（info）**: 補足情報やヒントを記載できます。
+:::
+
+:::note warn
+**注意（warn）**: 注意が必要な事項を記載できます。
+:::
+
+:::note alert
+**警告（alert）**: 重要な警告や危険事項を記載できます。
+:::
 ```
+
+:::note info
+**情報（info）**: 補足情報やヒントを記載できます。
+:::
+
+:::note warn
+**注意（warn）**: 注意が必要な事項を記載できます。
+:::
+
+:::note alert
+**警告（alert）**: 重要な警告や危険事項を記載できます。
+:::
+
+> かんたんMarkDown上での描画の様子（GitHub上ではQiita Note記法が描画されないため参考画像）  
+> <img src="./image/kantan_qiita_note.png" alt="かんたんMarkDown上でのQiita Note記法描画の様子" />
+
+
+
+## PlantUML（シーケンス図）（Fullエディションのみ）
+従来のかんたんMarkDownの `<div class="sequence">` 記法と、Qiita形式（```` ```plantuml ````）記法の両対応をしています（内部モジュールに PlantUML を利用）。
+
+### 1. 従来記法（`<div class="sequence">`）
+
+```html
 <div class="sequence">
 Andrew->China: Says Hello
 Note right of China: China thinks\nabout it
@@ -372,7 +458,43 @@ China-->Andrew: How are you?
 Andrew->>China: I am good thanks!
 </div>
 
-js-sequence-diagramsの記法は[公式ページ](https://bramp.github.io/js-sequence-diagrams/)をご覧ください。
+### 2. Qiita形式（```` ```plantuml ````）
+
+~~~markdown
+```plantuml
+Andrew->China: Says Hello
+Note right of China: China thinks\nabout it
+China-->Andrew: How are you?
+Andrew->>China: I am good thanks!
+```
+~~~
+
+```plantuml
+Andrew->China: Says Hello
+Note right of China: China thinks\nabout it
+China-->Andrew: How are you?
+Andrew->>China: I am good thanks!
+```
+
+`@startuml` 〜 `@enduml` を明示して、シーケンス図以外の PlantUML 図（クラス図など）や日本語ラベルも記述できます。
+
+```plantuml
+@startuml
+title かんたんMarkdown PlantUML クラス図例
+class MarkdownDocument {
+  +title: String
+  +body: String
+  +render(): HTML
+}
+class PlantumlRenderer {
+  +encode(source): String
+  +draw(): SVG
+}
+MarkdownDocument --> PlantumlRenderer : 描画委譲
+@enduml
+```
+
+PlantUMLの記法は[公式ページ](https://plantuml.com/ja/)をご覧ください。
 
 
 
@@ -408,6 +530,9 @@ st->op1->cond
 cond(yes)->io->e
 cond(no)->sub1(right)->op1
 </div>
+
+> かんたんMarkDown上での描画の様子（GitHub上ではflowchart.jsが描画されないため参考画像）  
+> <img src="./image/kantan_flowchart.png" alt="かんたんMarkDown上でのフローチャート描画の様子" />
 
 
 flowchart.jsの記法は[公式ページ](https://adrai.github.io/flowchart.js/)をご覧ください。
