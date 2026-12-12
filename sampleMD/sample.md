@@ -370,7 +370,7 @@ piyo
 
 
 ## 注釈
-Markdownには注釈の記法がありませんが、HTMLを使うことで注釈に近いことが実現可能です。
+下記の脚注記法のほか、HTMLの `sup` と `small` を使って注釈を手動で付けることもできます。
 
 ```
 注釈のようなことを実現可能です<sup>[1](#note1)</sup>
@@ -459,7 +459,7 @@ Qiita 互換の `:::note info` / `:::note warn` / `:::note alert`（サブタイ
 
 
 ## PlantUML（シーケンス図）（Fullエディションのみ）
-従来のかんたんMarkDownの `<div class="sequence">` 記法と、Qiita形式（```` ```plantuml ````）記法の両対応をしています（内部モジュールに PlantUML を利用）。
+かんたんMarkDown の Full 版では、従来の `<div class="sequence">` と Qiita 形式の ```` ```plantuml ```` の両方に対応しています。以下は同梱の PlantUML で同じシーケンス図を描く例です。描画に外部サーバーは不要です。
 
 ### 1. 従来記法（`<div class="sequence">`）
 
@@ -497,6 +497,12 @@ China-->Andrew: How are you?
 Andrew->>China: I am good thanks!
 ```
 
+> かんたんMarkDown上での描画の様子（従来記法とQiita形式で共通）
+>
+> <img src="./image/kantan_plantuml_sequence.png" alt="Andrew と China のやり取りと、途中で改行したメモを示すシーケンス図" />
+
+### 3. クラス図の例（日本語ラベル）
+
 `@startuml` 〜 `@enduml` を明示して、シーケンス図以外の PlantUML 図（クラス図など）や日本語ラベルも記述できます。
 
 ```plantuml
@@ -514,6 +520,10 @@ class PlantumlRenderer {
 MarkdownDocument --> PlantumlRenderer : 描画委譲
 @enduml
 ```
+
+> かんたんMarkDown上での描画の様子（PlantUML クラス図）
+>
+> <img src="./image/kantan_plantuml_class.png" alt="MarkdownDocument が PlantumlRenderer に描画を委譲するクラス図" />
 
 PlantUMLの記法は[公式ページ](https://plantuml.com/ja/)をご覧ください。
 
