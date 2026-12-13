@@ -564,27 +564,6 @@ cond(no)->sub1(right)->op1
 </div>
 ```
 
-<div class="flow">
-st=>start: Start:>http://www.google.com[blank]
-e=>end:>http://www.google.com
-op1=>operation: My Operation
-sub1=>subroutine: My Subroutine
-cond=>condition: Yes
-or No?:>http://www.google.com
-io=>inputoutput: catch something...
-
-st->op1->cond
-cond(yes)->io->e
-cond(no)->sub1(right)->op1
-</div>
-
-<details>
-<summary>かんたんMarkDown上での描画の様子（従来のflow記法をMermaidへ自動変換して描画。GitHub上では描画されないため参考画像）</summary>
-
-<img src="./image/kantan_flowchart.png" alt="従来のflow記法を変換ラッパー経由でMermaid描画したフローチャート（Start、My Operation、Yes or No?分岐、My Subroutineループ、catch something...、End）" />
-
-</details>
-
 ### 2. GitHub / Qiita 互換形式（```` ```mermaid ````：上記と等価なフロー）
 
 ~~~markdown
