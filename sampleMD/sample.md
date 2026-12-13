@@ -544,9 +544,11 @@ PlantUMLの記法は[公式ページ](https://plantuml.com/ja/)をご覧くだ�
 
 
 ## フローチャート（Fullエディションのみ）
-`flow`クラスを使うとflowchart.jsを利用してフローチャートを記述することができます。
+かんたんMarkDown の Full 版では、従来の `<div class="flow">`（`flowchart.js` 記法）を内部の変換ラッパーにより `Mermaid` 記法へ自動変換して描画します（旧 `flowchart.js` / `Raphaël` は撤去済み）。ただし `<div class="flow">` 自体は GitHub / Qiita では描画されないため、新規作成時は GitHub / Qiita 互換の ```` ```mermaid ```` 記法の利用を推奨します。
 
-```
+### 1. 従来記法（`<div class="flow">`：変換ラッパー経由で Mermaid 描画）
+
+```html
 <div class="flow">
 st=>start: Start:>http://www.google.com[blank]
 e=>end:>http://www.google.com
@@ -577,14 +579,61 @@ cond(no)->sub1(right)->op1
 </div>
 
 <details>
-<summary>かんたんMarkDown上での描画の様子（GitHub上ではflowchart.jsが描画されないため参考画像）</summary>
+<summary>かんたんMarkDown上での描画の様子（従来のflow記法をMermaidへ自動変換して描画。GitHub上では描画されないため参考画像）</summary>
 
-<img src="./image/kantan_flowchart.png" alt="かんたんMarkDown上でのフローチャート描画の様子" />
+<img src="./image/kantan_flowchart.png" alt="従来のflow記法を変換ラッパー経由でMermaid描画したフローチャート（Start、My Operation、Yes or No?分岐、My Subroutineループ、catch something...、End）" />
 
 </details>
 
+### 2. GitHub / Qiita 互換形式（```` ```mermaid ````：上記と等価なフロー）
 
-flowchart.jsの記法は[公式ページ](https://adrai.github.io/flowchart.js/)をご覧ください。
+~~~markdown
+```mermaid
+%%{init: {"flowchart": {"curve": "stepAfter"}}}%%
+flowchart TD
+    st(["Start"])
+    e(["End"])
+    op1["My Operation"]
+    sub1[["My Subroutine"]]
+    cond{"Yes<br/>or No?"}
+    io[/"catch something..."/]
+
+    st --> op1
+    op1 --> cond
+    cond -->|yes| io
+    io --> e
+    cond -->|no| sub1
+    sub1 --> op1
+
+    click st "http://www.google.com" _blank
+    click e "http://www.google.com"
+    click cond "http://www.google.com"
+```
+~~~
+
+```mermaid
+%%{init: {"flowchart": {"curve": "stepAfter"}}}%%
+flowchart TD
+    st(["Start"])
+    e(["End"])
+    op1["My Operation"]
+    sub1[["My Subroutine"]]
+    cond{"Yes<br/>or No?"}
+    io[/"catch something..."/]
+
+    st --> op1
+    op1 --> cond
+    cond -->|yes| io
+    io --> e
+    cond -->|no| sub1
+    sub1 --> op1
+
+    click st "http://www.google.com" _blank
+    click e "http://www.google.com"
+    click cond "http://www.google.com"
+```
+
+> 補足：`:>` リンクは安全のため `http://` / `https://` のみ有効です。また `<div class="flow">` は生 HTML ブロックとして解析されるため、ラベルに山括弧（`<tag>` 等）や Markdown 装飾を含める場合は ```` ```mermaid ```` 記法をご利用ください。旧 `flowchart.js` の記法リファレンスは[公式ページ](https://adrai.github.io/flowchart.js/)をご覧ください。
 
 
 
